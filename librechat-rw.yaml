@@ -116,6 +116,7 @@ endpoints:
           "moonshotai/kimi-k3.1-pro",
           "z-ai/glm-5-turbo",
           "z-ai/glm-5.3",
+          "z-ai/glm-5.4",
           "deepseek/deepseek-v4-pro",
           "moonshotai/kimi-k2.7-code",
           "xiaomi/mimo-v2.5-pro",
@@ -142,6 +143,11 @@ endpoints:
           completion: 2.86
           context: 1310720
           cacheRead: 0.169
+        z-ai/glm-5.4:
+          prompt: 1.4
+          completion: 4.4
+          context: 1048576
+          cacheRead: 0.26
         deepseek/deepseek-v4-pro:
           prompt: 0.95526
           completion: 1.91052
@@ -260,11 +266,13 @@ endpoints:
           "meta/muse-glimmer-30b",
           "meta/muse-ember",
           "z-ai/glm-5.3-flash",
+          "z-ai/glm-5.3-flash:tee",
           "xiaomi/mimo-v2.5",
           "xiaomi/mimo-v2.6-flash-mopd",
           "qwen/qwen3.6-35b-a3b",
           "minimax/minimax-m3.1-flash",
-          "deepseek/deepseek-v4.1-flash"
+          "deepseek/deepseek-v4.1-flash",
+          "deepseek/deepseek-v4.1-flash-1017:tee"
           ]
         fetch: false
       titleConvo: true
@@ -320,6 +328,11 @@ endpoints:
           completion: 0.3
           context: 1310720
           cacheRead: 0.018
+        z-ai/glm-5.3-flash:tee:
+          prompt: 0.08
+          completion: 0.5
+          context: 1048576
+          cacheRead: 0.012
         xiaomi/mimo-v2.5:
           prompt: 0.14
           completion: 0.28
@@ -341,6 +354,11 @@ endpoints:
           context: 1048576
           cacheRead: 0.015
         deepseek/deepseek-v4.1-flash:
+          prompt: 0.3
+          completion: 1.2
+          context: 1048576
+          cacheRead: 0.006
+        deepseek/deepseek-v4.1-flash-1017:tee:
           prompt: 0.3
           completion: 1.2
           context: 1048576
