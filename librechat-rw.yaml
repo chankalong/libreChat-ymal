@@ -269,7 +269,6 @@ endpoints:
           "z-ai/glm-5.3-flash:tee",
           "xiaomi/mimo-v2.5",
           "xiaomi/mimo-v2.6-flash-mopd",
-          "qwen/qwen3.6-35b-a3b",
           "qwen/qwen4-35b-a3b",
           "minimax/minimax-m3.1-flash",
           "deepseek/deepseek-v4.1-flash",
@@ -343,11 +342,6 @@ endpoints:
           prompt: 0.5
           completion: 1
           context: 1048576
-          cacheRead: 0.05
-        qwen/qwen3.6-35b-a3b:
-          prompt: 0.15
-          completion: 1
-          context: 262144
           cacheRead: 0.05
         qwen/qwen4-35b-a3b:
           prompt: 0.06
