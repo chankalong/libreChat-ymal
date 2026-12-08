@@ -261,7 +261,8 @@ endpoints:
           "anthropic/claude-haiku-5.5",
           "google/gemini-3.5-flash-lite",  
           "thinkingmachines/inkling-2-small",
-          "thinkingmachines/inkling-2-mini",
+          "thinkingmachines/inkling-2-mini:tee",
+          "google/gemma-4-26b-a4b-it:tee",
           "perplexity/sonar",
           "meta/muse-glimmer-30b",
           "meta/muse-ember",
@@ -269,7 +270,7 @@ endpoints:
           "z-ai/glm-5.3-flash:tee",
           "xiaomi/mimo-v2.5",
           "xiaomi/mimo-v2.6-flash-mopd",
-          "qwen/qwen4-35b-a3b",
+          "qwen/qwen4-35b-a3b:tee",
           "minimax/minimax-m3.1-flash",
           "deepseek/deepseek-v4.1-flash",
           "deepseek/deepseek-v4.1-flash-1017:tee"
@@ -303,11 +304,16 @@ endpoints:
           completion: 1
           context: 1048576
           cacheRead: 0.03
-        thinkingmachines/inkling-2-mini:
-          prompt: 0.075
-          completion: 0.3
-          context: 1048576
-          cacheRead: 0.015
+        thinkingmachines/inkling-2-mini:tee:
+          prompt: 0.025
+          completion: 0.1
+          context: 262144
+          cacheRead: 0.0025
+        google/gemma-4-26b-a4b-it:tee:
+          prompt: 0.045
+          completion: 0.165
+          context: 262144
+          cacheRead: 0.0045
         perplexity/sonar:
           prompt: 1
           completion: 1
@@ -343,11 +349,11 @@ endpoints:
           completion: 1
           context: 1048576
           cacheRead: 0.05
-        qwen/qwen4-35b-a3b:
-          prompt: 0.06
-          completion: 0.36
+        qwen/qwen4-35b-a3b:tee:
+          prompt: 0.039
+          completion: 0.29
           context: 1048576
-          cacheRead: 0.003
+          cacheRead: 0.002925
         minimax/minimax-m3.1-flash:
           prompt: 0.15
           completion: 0.6
