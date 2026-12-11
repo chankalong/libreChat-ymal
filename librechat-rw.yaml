@@ -635,28 +635,14 @@ summarization:
     turns: 2
     tokens: 2000
 
-# Attach／tool：Perplexity 無 OpenRouter tools。附件強制 text 注入；唔依賴 read_file。
 fileConfig:
   textFallbackWithoutTools: true
-  defaultLLMDeliveryPath:
-    fallback: text
-    overrides:
-      "image/*": provider
   endpoints:
     "最勁最貴最慢AI":
       # 含 perplexity/sonar-reasoning-pro、sonar-pro-search（無 tools）
-      # endpoint fallback 會蓋過全域 overrides，所以圖片要喺呢度再寫 provider
-      defaultLLMDeliveryPath:
-        fallback: text
-        overrides:
-          "image/*": provider
       textFallbackWithoutTools: true
     "超平超快超廢":
       # 含 perplexity/sonar（無 tools）
-      defaultLLMDeliveryPath:
-        fallback: text
-        overrides:
-          "image/*": provider
       textFallbackWithoutTools: true
 
 interface:
