@@ -378,6 +378,10 @@ filters:
       action: redact
       maxCharacters: 65536
       maxMatches: 256
+      # attachment_reference includes the attached filename, which is also
+      # scanned as files.pii field name. Omit it so screenshot names like
+      # "Screenshot 2026-12-11 164605.png" are not blocked by credit_card.
+      fields: [name, text, summary, quote, answer, decision_response, decision_reason, content_part, assembled_context]
       starterPatterns:
         - sk_prefix
         - bearer_header
@@ -424,7 +428,7 @@ filters:
   files:
     pii:
       action: block
-      fields: [name, content, extracted_text, transcript]
+      fields: [content, extracted_text, transcript]
       uninspectable: allow
       starterPatterns:
         - sk_prefix
