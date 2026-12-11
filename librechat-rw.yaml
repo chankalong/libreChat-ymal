@@ -116,11 +116,11 @@ endpoints:
           "moonshotai/kimi-k3.1-pro",
           "z-ai/glm-5-turbo",
           "z-ai/glm-5.3",
+          "z-ai/glm-5.4",
           "deepseek/deepseek-v4-pro",
           "moonshotai/kimi-k2.7-code",
           "xiaomi/mimo-v2.5-pro",
-          "tencent/hy4",
-          "qwen/qwen3.8-27b"
+          "tencent/hy4"
           ]
         fetch: false
       titleConvo: true
@@ -142,6 +142,11 @@ endpoints:
           completion: 2.86
           context: 1310720
           cacheRead: 0.169
+        z-ai/glm-5.4:
+          prompt: 1.4
+          completion: 4.4
+          context: 1048576
+          cacheRead: 0.26
         deepseek/deepseek-v4-pro:
           prompt: 0.95526
           completion: 1.91052
@@ -162,11 +167,6 @@ endpoints:
           completion: 1.2505
           context: 1048576
           cacheRead: 0.021
-        qwen/qwen3.8-27b:
-          prompt: 0.2
-          completion: 2.5
-          context: 1000000
-          cacheRead: 0.05
     - name: "適合一般用途嘅AI"
       apiKey: "${OPENROUTER_KEY}"
       baseURL: "https://openrouter.ai/api/v1"
@@ -255,16 +255,19 @@ endpoints:
           "anthropic/claude-haiku-5.5",
           "google/gemini-3.5-flash-lite",  
           "thinkingmachines/inkling-2-small",
-          "thinkingmachines/inkling-2-mini",
+          "thinkingmachines/inkling-2-mini:tee",
+          "google/gemma-4-26b-a4b-it:tee",
           "perplexity/sonar",
           "meta/muse-glimmer-30b",
           "meta/muse-ember",
           "z-ai/glm-5.3-flash",
+          "z-ai/glm-5.3-flash:tee",
           "xiaomi/mimo-v2.5",
           "xiaomi/mimo-v2.6-flash-mopd",
-          "qwen/qwen3.6-35b-a3b",
+          "qwen/qwen4-35b-a3b:tee",
           "minimax/minimax-m3.1-flash",
-          "deepseek/deepseek-v4.1-flash"
+          "deepseek/deepseek-v4.1-flash",
+          "deepseek/deepseek-v4.1-flash-1017:tee"
           ]
         fetch: false
       titleConvo: true
@@ -295,11 +298,16 @@ endpoints:
           completion: 1
           context: 1048576
           cacheRead: 0.03
-        thinkingmachines/inkling-2-mini:
-          prompt: 0.075
-          completion: 0.3
-          context: 1048576
-          cacheRead: 0.015
+        thinkingmachines/inkling-2-mini:tee:
+          prompt: 0.025
+          completion: 0.1
+          context: 262144
+          cacheRead: 0.0025
+        google/gemma-4-26b-a4b-it:tee:
+          prompt: 0.045
+          completion: 0.165
+          context: 262144
+          cacheRead: 0.0045
         perplexity/sonar:
           prompt: 1
           completion: 1
@@ -320,6 +328,11 @@ endpoints:
           completion: 0.3
           context: 1310720
           cacheRead: 0.018
+        z-ai/glm-5.3-flash:tee:
+          prompt: 0.08
+          completion: 0.5
+          context: 1048576
+          cacheRead: 0.012
         xiaomi/mimo-v2.5:
           prompt: 0.14
           completion: 0.28
@@ -330,17 +343,22 @@ endpoints:
           completion: 1
           context: 1048576
           cacheRead: 0.05
-        qwen/qwen3.6-35b-a3b:
-          prompt: 0.15
-          completion: 1
-          context: 262144
-          cacheRead: 0.05
+        qwen/qwen4-35b-a3b:tee:
+          prompt: 0.039
+          completion: 0.29
+          context: 1048576
+          cacheRead: 0.002925
         minimax/minimax-m3.1-flash:
           prompt: 0.15
           completion: 0.6
           context: 1048576
           cacheRead: 0.015
         deepseek/deepseek-v4.1-flash:
+          prompt: 0.3
+          completion: 1.2
+          context: 1048576
+          cacheRead: 0.006
+        deepseek/deepseek-v4.1-flash-1017:tee:
           prompt: 0.3
           completion: 1.2
           context: 1048576
@@ -360,6 +378,10 @@ filters:
       action: redact
       maxCharacters: 65536
       maxMatches: 256
+      # attachment_reference includes the attached filename, which is also
+      # scanned as files.pii field name. Omit it so screenshot names like
+      # "Screenshot 2026-12-11 164605.png" are not blocked by credit_card.
+      fields: [name, text, summary, quote, answer, decision_response, decision_reason, content_part, assembled_context]
       starterPatterns:
         - sk_prefix
         - bearer_header
@@ -406,7 +428,7 @@ filters:
   files:
     pii:
       action: block
-      fields: [name, content, extracted_text, transcript]
+      fields: [content, extracted_text, transcript]
       uninspectable: allow
       starterPatterns:
         - sk_prefix
