@@ -266,7 +266,9 @@ endpoints:
           "xiaomi/mimo-v2.6-flash-mopd",
           "qwen/qwen4-35b-a3b:tee",
           "minimax/minimax-m3.1-flash",
-          "deepseek/deepseek-v4.1-flash-1214"
+          "deepseek/deepseek-v4.1-flash-1214:tee",
+          "mistralai/mistral-5-flash",
+          "mistralai/mistral-5-nano"
           ]
         fetch: false
       titleConvo: true
@@ -351,11 +353,21 @@ endpoints:
           completion: 0.6
           context: 1048576
           cacheRead: 0.015
-        deepseek/deepseek-v4.1-flash-1214:
-          prompt: 0.034
-          completion: 0.46
+        deepseek/deepseek-v4.1-flash-1214:tee:
+          prompt: 0.6
+          completion: 1.45
           context: 1048576
-          cacheRead: 0.009
+          cacheRead: 0.01
+        mistralai/mistral-5-flash:
+          prompt: 0.084
+          completion: 0.24
+          context: 1048576
+          cacheRead: 0.01
+        mistralai/mistral-5-nano:
+          prompt: 0.042
+          completion: 0.12
+          context: 1048576
+          cacheRead: 0.005
 ocr:
   mistralModel: "${AZURE_MISTRAL_OCR_MODEL}"              # Should match your Azure deployment name
   apiKey: "${AZURE_MISTRAL_OCR_API_KEY}"                 # Reference to your Azure API key in .env
