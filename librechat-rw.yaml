@@ -114,6 +114,7 @@ endpoints:
       models:
         default: [
           "moonshotai/kimi-k3.1-pro",
+          "moonshotai/kimi-k3:tee",
           "z-ai/glm-5-turbo",
           "z-ai/glm-5.3",
           "z-ai/glm-5.4",
@@ -132,6 +133,11 @@ endpoints:
           completion: 10
           context: 1048576
           cacheRead: 0.2
+        moonshotai/kimi-k3:tee:
+          prompt: 1.85
+          completion: 9.5
+          context: 1048576
+          cacheRead: 0.140045
         z-ai/glm-5-turbo:
           prompt: 1.2
           completion: 4
@@ -179,6 +185,7 @@ endpoints:
         default: [
           "openai/gpt-6.1-terra",
           "google/gemini-4-hydrogen",
+          "google/gemini-helium",
           "google/gemini-4-neon",
           "anthropic/claude-sonnet-5.5",
           "thinkingmachines/inkling",
@@ -205,6 +212,11 @@ endpoints:
           context: 1048576
           cacheRead: 0.075
           cacheWrite: 0.0833
+        google/gemini-helium:
+          prompt: 1.5
+          completion: 7.5
+          context: 1048576
+          cacheRead: 0.075
         google/gemini-4-neon:
           prompt: 3
           completion: 15
@@ -259,6 +271,7 @@ endpoints:
           "google/gemma-4-26b-a4b-it:tee",
           "perplexity/sonar",
           "meta/muse-glimmer-30b",
+          "meta/muse-glimmer-1.5",
           "meta/muse-ember-1.1",
           "z-ai/glm-5.3-flash",
           "z-ai/glm-5.3-flash:tee",
@@ -317,6 +330,11 @@ endpoints:
           prompt: 0.3
           completion: 1.2
           context: 131072
+          cacheRead: 0.04
+        meta/muse-glimmer-1.5:
+          prompt: 0.3
+          completion: 1.2
+          context: 1048576
           cacheRead: 0.04
         meta/muse-ember-1.1:
           prompt: 0.07
