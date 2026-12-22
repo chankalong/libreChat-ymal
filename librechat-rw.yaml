@@ -34,7 +34,6 @@ endpoints:
           "google/gemini-4-argon",
           "google/gemini-4-carbon",
           "x-ai/grok-4.7",
-          "x-ai/grok-build-0.1",
           "x-ai/grok-4.20-multi-agent",
           "perplexity/sonar-reasoning-pro",
           "perplexity/sonar-pro-search"
@@ -85,11 +84,6 @@ endpoints:
           completion: 4.8
           context: 500000
           cacheRead: 0.4
-        x-ai/grok-build-0.1:
-          prompt: 1
-          completion: 2
-          context: 256000
-          cacheRead: 0.2
         x-ai/grok-4.20-multi-agent:
           prompt: 1.25
           completion: 2.5
@@ -117,7 +111,6 @@ endpoints:
           "z-ai/glm-5.4",
           "deepseek/deepseek-v4-pro",
           "moonshotai/kimi-k2.7-code",
-          "xiaomi/mimo-v2.5-pro",
           "tencent/hy4"
           ]
         fetch: false
@@ -145,11 +138,6 @@ endpoints:
           completion: 3.21
           context: 262144
           cacheRead: 0.18
-        xiaomi/mimo-v2.5-pro:
-          prompt: 0.435
-          completion: 0.87
-          context: 1050000
-          cacheRead: 0.0036
         tencent/hy4:
           prompt: 0.417
           completion: 1.2505
@@ -166,7 +154,6 @@ endpoints:
       models:
         default: [
           "openai/gpt-6.1-terra",
-          "google/gemini-4-hydrogen",
           "google/gemini-helium",
           "google/gemini-4-neon",
           "anthropic/claude-sonnet-5.6",
@@ -188,12 +175,6 @@ endpoints:
           context: 1050000
           cacheRead: 0.05
           cacheWrite: 1.25
-        google/gemini-4-hydrogen:
-          prompt: 1.5
-          completion: 7.5
-          context: 1048576
-          cacheRead: 0.075
-          cacheWrite: 0.0833
         google/gemini-helium:
           prompt: 1.5
           completion: 7.5
@@ -256,7 +237,6 @@ endpoints:
           "meta/muse-glimmer-1.5",
           "meta/muse-ember-1.1",
           "z-ai/glm-5.3-flash:tee",
-          "xiaomi/mimo-v2.5",
           "xiaomi/mimo-v2.6-flash-mopd",
           "qwen/qwen4-35b-a3b:tee",
           "minimax/minimax-m3.1-flash",
@@ -327,11 +307,6 @@ endpoints:
           completion: 0.5
           context: 1048576
           cacheRead: 0.012
-        xiaomi/mimo-v2.5:
-          prompt: 0.14
-          completion: 0.28
-          context: 1050000
-          cacheRead: 0.0028
         xiaomi/mimo-v2.6-flash-mopd:
           prompt: 0.5
           completion: 1
