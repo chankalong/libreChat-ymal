@@ -113,10 +113,8 @@ endpoints:
           type: ephemeral
       models:
         default: [
-          "moonshotai/kimi-k3.1-pro",
-          "moonshotai/kimi-k3:tee",
+          "moonshotai/kimi-k3.1-pro:tee",
           "z-ai/glm-5-turbo",
-          "z-ai/glm-5.3",
           "z-ai/glm-5.4",
           "deepseek/deepseek-v4-pro",
           "moonshotai/kimi-k2.7-code",
@@ -128,26 +126,16 @@ endpoints:
       summarize: false
       modelDisplayLabel: "我係國產頂級AI"
       tokenConfig:
-        moonshotai/kimi-k3.1-pro:
-          prompt: 2
-          completion: 10
+        moonshotai/kimi-k3.1-pro:tee:
+          prompt: 4
+          completion: 20
           context: 1048576
-          cacheRead: 0.2
-        moonshotai/kimi-k3:tee:
-          prompt: 1.85
-          completion: 9.5
-          context: 1048576
-          cacheRead: 0.140045
+          cacheRead: 0.4
         z-ai/glm-5-turbo:
           prompt: 1.2
           completion: 4
           context: 202752
           cacheRead: 0.24
-        z-ai/glm-5.3:
-          prompt: 0.91
-          completion: 2.86
-          context: 1310720
-          cacheRead: 0.169
         z-ai/glm-5.4:
           prompt: 1.4
           completion: 4.4
@@ -187,7 +175,7 @@ endpoints:
           "google/gemini-4-hydrogen",
           "google/gemini-helium",
           "google/gemini-4-neon",
-          "anthropic/claude-sonnet-5.5",
+          "anthropic/claude-sonnet-5.6",
           "thinkingmachines/inkling",
           "meta/muse-spark-open",
           "bytedance-seed/seed-2-1-turbo",
@@ -196,7 +184,7 @@ endpoints:
           ]
         fetch: false
       titleConvo: true
-      titleModel: "anthropic/claude-sonnet-5.5"
+      titleModel: "anthropic/claude-sonnet-5.6"
       summarize: false
       modelDisplayLabel: "我係適合一般用途嘅AI"
       tokenConfig:
@@ -223,11 +211,11 @@ endpoints:
           context: 1048576
           cacheRead: 0.15
           cacheWrite: 0.0833
-        anthropic/claude-sonnet-5.5:
+        anthropic/claude-sonnet-5.6:
           prompt: 2
           completion: 10
           context: 1000000
-          cacheRead: 0.2
+          cacheRead: 0.1
           cacheWrite: 2.5
         thinkingmachines/inkling:
           prompt: 1
@@ -266,14 +254,13 @@ endpoints:
           "openai/gpt-6-luna",
           "anthropic/claude-haiku-5.5",
           "google/gemini-3.5-flash-lite",  
-          "thinkingmachines/inkling-2-small",
+          "thinkingmachines/inkling-2-small:tee",
           "thinkingmachines/inkling-2-mini:tee",
           "google/gemma-4-26b-a4b-it:tee",
           "perplexity/sonar",
           "meta/muse-glimmer-30b",
           "meta/muse-glimmer-1.5",
           "meta/muse-ember-1.1",
-          "z-ai/glm-5.3-flash",
           "z-ai/glm-5.3-flash:tee",
           "xiaomi/mimo-v2.5",
           "xiaomi/mimo-v2.6-flash-mopd",
@@ -307,10 +294,10 @@ endpoints:
           context: 1048576
           cacheRead: 0.03
           cacheWrite: 0.083333
-        thinkingmachines/inkling-2-small:
+        thinkingmachines/inkling-2-small:tee:
           prompt: 0.3
           completion: 1
-          context: 1048576
+          context: 524288
           cacheRead: 0.03
         thinkingmachines/inkling-2-mini:tee:
           prompt: 0.025
@@ -341,11 +328,6 @@ endpoints:
           completion: 0.35
           context: 1048576
           cacheRead: 0.002
-        z-ai/glm-5.3-flash:
-          prompt: 0.09
-          completion: 0.3
-          context: 1310720
-          cacheRead: 0.018
         z-ai/glm-5.3-flash:tee:
           prompt: 0.08
           completion: 0.5
@@ -789,7 +771,7 @@ modelSpecs:
         - 草擬一封邀請同工參與情緒教育活動的電郵
       preset:
         endpoint: "適合一般用途嘅AI"
-        model: "anthropic/claude-sonnet-5.5"
+        model: "anthropic/claude-sonnet-5.6"
         modelLabel: 文案及行政助手
         greeting: |
           我可以協助草擬公開文案、非個案電郵及會議整理。
