@@ -115,7 +115,6 @@ endpoints:
         default: [
           "moonshotai/kimi-k3.1-pro:tee",
           "z-ai/glm-5-turbo",
-          "z-ai/glm-5.3:tee",
           "z-ai/glm-5.4",
           "deepseek/deepseek-v4-pro",
           "moonshotai/kimi-k2.7-code",
@@ -137,11 +136,6 @@ endpoints:
           completion: 4
           context: 202752
           cacheRead: 0.24
-        z-ai/glm-5.3:tee:
-          prompt: 1.8
-          completion: 5.75
-          context: 1048576
-          cacheRead: 0.45
         z-ai/glm-5.4:
           prompt: 1.4
           completion: 4.4
@@ -267,7 +261,6 @@ endpoints:
           "meta/muse-glimmer-30b",
           "meta/muse-glimmer-1.5",
           "meta/muse-ember-1.1",
-          "z-ai/glm-5.3-flash",
           "z-ai/glm-5.3-flash:tee",
           "xiaomi/mimo-v2.5",
           "xiaomi/mimo-v2.6-flash-mopd",
@@ -335,11 +328,6 @@ endpoints:
           completion: 0.35
           context: 1048576
           cacheRead: 0.002
-        z-ai/glm-5.3-flash:
-          prompt: 0.09
-          completion: 0.3
-          context: 1310720
-          cacheRead: 0.018
         z-ai/glm-5.3-flash:tee:
           prompt: 0.08
           completion: 0.5
