@@ -114,7 +114,6 @@ endpoints:
       models:
         default: [
           "moonshotai/kimi-k3.1-pro:tee",
-          "moonshotai/kimi-k3:tee",
           "z-ai/glm-5-turbo",
           "z-ai/glm-5.3:tee",
           "z-ai/glm-5.4",
@@ -133,11 +132,6 @@ endpoints:
           completion: 20
           context: 1048576
           cacheRead: 0.4
-        moonshotai/kimi-k3:tee:
-          prompt: 1.85
-          completion: 9.5
-          context: 1048576
-          cacheRead: 0.140045
         z-ai/glm-5-turbo:
           prompt: 1.2
           completion: 4
