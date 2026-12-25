@@ -242,7 +242,8 @@ endpoints:
           "minimax/minimax-m3.1-flash",
           "deepseek/deepseek-v4.1-flash-1214:tee",
           "mistralai/mistral-5-flash",
-          "mistralai/mistral-5-nano"
+          "mistralai/mistral-5-nano",
+          "tencent/hy4.1-flash"
           ]
         fetch: false
       titleConvo: true
@@ -337,6 +338,11 @@ endpoints:
           completion: 0.12
           context: 1048576
           cacheRead: 0.005
+        tencent/hy4.1-flash:
+          prompt: 0.035
+          completion: 0.1405
+          context: 1048576
+          cacheRead: 0.0015
 ocr:
   mistralModel: "${AZURE_MISTRAL_OCR_MODEL}"              # Should match your Azure deployment name
   apiKey: "${AZURE_MISTRAL_OCR_API_KEY}"                 # Reference to your Azure API key in .env
