@@ -108,7 +108,7 @@ endpoints:
       models:
         default: [
           "moonshotai/kimi-k3.1-pro:tee",
-          "z-ai/glm-5.4",
+          "z-ai/glm-5.4:tee",
           "deepseek/deepseek-v4-pro",
           "moonshotai/kimi-k2.7-code",
           "tencent/hy4"
@@ -123,11 +123,11 @@ endpoints:
           completion: 20
           context: 1048576
           cacheRead: 0.4
-        z-ai/glm-5.4:
+        z-ai/glm-5.4:tee:
           prompt: 1.4
           completion: 4.4
-          context: 1048576
-          cacheRead: 0.26
+          context: 262144
+          cacheRead: 0.25998
         deepseek/deepseek-v4-pro:
           prompt: 0.95526
           completion: 1.91052
