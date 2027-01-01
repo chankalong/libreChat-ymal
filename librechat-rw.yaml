@@ -668,9 +668,16 @@ interface:
     share: true
     public: true
     defaultActiveOnShare: true
+  projects:
+    share: true
+    shareChats: true
+  marketplace:
+    use: true
   # Perplexity 唔支援 tools；預設 pin skills/mcp 會令每次請求帶 read_file／MCP → OpenRouter 404。
   # 改為唔預設 pin；需要 tool 嘅模型（Claude／GPT 等）用家可自行 pin，選擇會被記住。
   defaultPinnedTools: []
+marketplace:
+  enabled: true
 memory:
   disabled: false
   tokenLimit: 2000
